@@ -17,8 +17,8 @@ pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;overflo
 <body>
 <main>
 <h1>Courses REST API</h1>
-<p class="sub">Week 15 Monday · practice challenge from the video lecture · made by Ankhaa (202637470)</p>
-<p>An Express API that manages Gachon courses. It runs on Render (a free Node.js host), deployed from this repository, so you can call it below. Code: <a href="https://github.com/cidkagehon-hue/homework-site/tree/main/week15-1/courses-api">week15-1/courses-api</a>.</p>
+<p class="sub">Week 15 Monday · practice challenge from the video lecture · made by Nomiko (202637491)</p>
+<p>An Express API that manages Gachon courses. It runs on Render (a free Node.js host), deployed from this repository, so you can call it below. Code: week15/course-api.</p>
 
 <section class="card">
 <h2>Try my running API</h2>
@@ -78,7 +78,7 @@ const findCourse = (code) =&gt; courses.find((c) =&gt; c.code.toLowerCase() === 
 // GET /  (a short description, so opening the server URL shows something useful)
 app.get(&#x27;/&#x27;, (req, res) =&gt; {
   res.json({
-    message: &#x27;Courses REST API by Ankhaa (202637470), Week 15 Monday practice challenge&#x27;,
+    message: &#x27;Courses REST API by Nomiko (202637491), Week 15 Monday practice challenge&#x27;,
     routes: [&#x27;GET /api/courses?dept=CS&#x27;, &#x27;GET /api/courses/:code&#x27;, &#x27;POST /api/courses&#x27;, &#x27;PATCH /api/courses/:code&#x27;, &#x27;DELETE /api/courses/:code&#x27;]
   });
 });
@@ -136,65 +136,3 @@ app.delete(&#x27;/api/courses/:code&#x27;, (req, res) =&gt; {
 // Unknown routes and errors
 app.use((req, res) =&gt; res.status(404).json({ error: &#x27;Route not found&#x27; }));
 app.use((err, req, res, next) =&gt; res.status(err.status || 500).json({ error: err.message || &#x27;Server error&#x27; }));
-
-app.listen(PORT, &#x27;0.0.0.0&#x27;, () =&gt; console.log(`Courses API on http://localhost:${PORT}`));</code></pre></section>
-<section class="card">
-<details><summary><b>Earlier test on my own computer (terminal output)</b></summary>
-
-<pre class="out"><code>$ curl http://localhost:3000/api/courses
-[{&quot;code&quot;:&quot;CS101&quot;,&quot;name&quot;:&quot;Introduction to Computer Science&quot;,&quot;credits&quot;:3,&quot;dept&quot;:&quot;CS&quot;,&quot;instructor&quot;:&quot;Dr. Toshpulatov&quot;},{&quot;code&quot;:&quot;CS205&quot;,&quot;name&quot;:&quot;Web Programming&quot;,&quot;credits&quot;:3,&quot;dept&quot;:&quot;CS&quot;,&quot;instructor&quot;:&quot;Dr. Toshpulatov&quot;},{&quot;code&quot;:&quot;MA110&quot;,&quot;name&quot;:&quot;Discrete Mathematics&quot;,&quot;credits&quot;:3,&quot;dept&quot;:&quot;MATH&quot;,&quot;instructor&quot;:&quot;Dr. Kim&quot;},{&quot;code&quot;:&quot;BA120&quot;,&quot;name&quot;:&quot;Principles of Management&quot;,&quot;credits&quot;:2,&quot;dept&quot;:&quot;BUS&quot;,&quot;instructor&quot;:&quot;Dr. Lee&quot;}]
-→ HTTP 200
-
-$ curl &#x27;http://localhost:3000/api/courses?dept=CS&#x27;
-[{&quot;code&quot;:&quot;CS101&quot;,&quot;name&quot;:&quot;Introduction to Computer Science&quot;,&quot;credits&quot;:3,&quot;dept&quot;:&quot;CS&quot;,&quot;instructor&quot;:&quot;Dr. Toshpulatov&quot;},{&quot;code&quot;:&quot;CS205&quot;,&quot;name&quot;:&quot;Web Programming&quot;,&quot;credits&quot;:3,&quot;dept&quot;:&quot;CS&quot;,&quot;instructor&quot;:&quot;Dr. Toshpulatov&quot;}]
-→ HTTP 200
-
-$ curl http://localhost:3000/api/courses/CS205
-{&quot;code&quot;:&quot;CS205&quot;,&quot;name&quot;:&quot;Web Programming&quot;,&quot;credits&quot;:3,&quot;dept&quot;:&quot;CS&quot;,&quot;instructor&quot;:&quot;Dr. Toshpulatov&quot;}
-→ HTTP 200
-
-$ curl http://localhost:3000/api/courses/XX999
-{&quot;error&quot;:&quot;Course XX999 not found&quot;}
-→ HTTP 404
-
-$ curl -X POST -H Content-Type:application/json -d &#x27;{&quot;code&quot;:&quot;CS310&quot;,&quot;name&quot;:&quot;Computer Security&quot;}&#x27; http://localhost:3000/api/courses
-{&quot;error&quot;:&quot;Missing required field(s): credits&quot;}
-→ HTTP 400
-
-$ curl -X POST -H Content-Type:application/json -d &#x27;{&quot;code&quot;:&quot;CS310&quot;,&quot;name&quot;:&quot;Computer Security&quot;,&quot;credits&quot;:3,&quot;dept&quot;:&quot;CS&quot;,&quot;instructor&quot;:&quot;Dr. Park&quot;}&#x27; http://localhost:3000/api/courses
-{&quot;code&quot;:&quot;CS310&quot;,&quot;name&quot;:&quot;Computer Security&quot;,&quot;credits&quot;:3,&quot;dept&quot;:&quot;CS&quot;,&quot;instructor&quot;:&quot;Dr. Park&quot;}
-→ HTTP 201
-
-$ curl -X POST -H Content-Type:application/json -d &#x27;{&quot;code&quot;:&quot;CS310&quot;,&quot;name&quot;:&quot;Duplicate&quot;,&quot;credits&quot;:3}&#x27; http://localhost:3000/api/courses
-{&quot;error&quot;:&quot;Course CS310 already exists&quot;}
-→ HTTP 409
-
-$ curl -X PATCH -H Content-Type:application/json -d &#x27;{&quot;credits&quot;:4,&quot;instructor&quot;:&quot;Dr. Choi&quot;}&#x27; http://localhost:3000/api/courses/CS310
-{&quot;code&quot;:&quot;CS310&quot;,&quot;name&quot;:&quot;Computer Security&quot;,&quot;credits&quot;:4,&quot;dept&quot;:&quot;CS&quot;,&quot;instructor&quot;:&quot;Dr. Choi&quot;}
-→ HTTP 200
-
-$ curl -X DELETE http://localhost:3000/api/courses/BA120
-
-→ HTTP 204
-
-$ curl http://localhost:3000/api/courses
-[{&quot;code&quot;:&quot;CS101&quot;,&quot;name&quot;:&quot;Introduction to Computer Science&quot;,&quot;credits&quot;:3,&quot;dept&quot;:&quot;CS&quot;,&quot;instructor&quot;:&quot;Dr. Toshpulatov&quot;},{&quot;code&quot;:&quot;CS205&quot;,&quot;name&quot;:&quot;Web Programming&quot;,&quot;credits&quot;:3,&quot;dept&quot;:&quot;CS&quot;,&quot;instructor&quot;:&quot;Dr. Toshpulatov&quot;},{&quot;code&quot;:&quot;MA110&quot;,&quot;name&quot;:&quot;Discrete Mathematics&quot;,&quot;credits&quot;:3,&quot;dept&quot;:&quot;MATH&quot;,&quot;instructor&quot;:&quot;Dr. Kim&quot;},{&quot;code&quot;:&quot;CS310&quot;,&quot;name&quot;:&quot;Computer Security&quot;,&quot;credits&quot;:4,&quot;dept&quot;:&quot;CS&quot;,&quot;instructor&quot;:&quot;Dr. Choi&quot;}]
-→ HTTP 200</code></pre>
-<p class="q">Bonus: what my logger printed in the server terminal:</p>
-<pre class="out"><code>$ npm start
-Courses API on http://localhost:3000
-GET /api/courses → 200 (4.1 ms)
-GET /api/courses?dept=CS → 200 (0.6 ms)
-GET /api/courses/CS205 → 200 (0.8 ms)
-GET /api/courses/XX999 → 404 (0.6 ms)
-POST /api/courses → 400 (0.4 ms)
-POST /api/courses → 201 (0.3 ms)
-POST /api/courses → 409 (0.4 ms)
-PATCH /api/courses/CS310 → 200 (0.4 ms)
-DELETE /api/courses/BA120 → 204 (0.6 ms)
-GET /api/courses → 200 (0.4 ms)</code></pre>
-</details>
-</section>
-</main>
-</body>
-</html>
