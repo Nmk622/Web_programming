@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Country Search · Week 6 Friday</title>
+<link rel="stylesheet" href="../assets/hw.css">
+<style>
+form{display:flex;gap:10px;flex-wrap:wrap}
+form label{width:100%}
+form input{flex:1;min-width:160px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{min-width:560px}
+th,td{padding:11px 14px}
+thead th{border-top:0;color:var(--mut);font-size:.9rem}
+td img{display:block;width:40px;height:auto;border:1px solid var(--line);border-radius:3px}
+.num{text-align:right}
+.note{font-size:.85rem;color:var(--mut)}
+</style>
+<script src="../assets/xmas-scene.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Country search</h1>
+  <p class="sub">Find countries by name. Data comes live from the World Bank API; results are sorted by population.</p>
+
+  <form id="searchForm">
+    <label for="q">Country name</label>
+    <input id="q" type="search" value="korea" autocomplete="off" required>
+    <button id="goBtn" type="submit">Search</button>
+  </form>
+
+  <p class="status" id="status" role="status"></p>
+  <div id="out"></div>
+  <p class="note">Population: World Bank indicator SP.POP.TOTL (latest year available). Flags: flagcdn.com.</p>
+</main>
+
+<script>
+  const statusEl = document.getElementById('status');
+  const out = document.getElementById('out');
+  const btn = document.getElementById('goBtn');
+  const input = document.getElementById('q');
+  let countries = null;   // loaded once, then searched locally
+
+  function setStatus(text, isError, spin) {
+    statusEl.className = 'status' + (isError ? ' error' : '');
+    statusEl.textContent = '';
+    if (spin) { const s = document.createElement('span'); s.className = 'spinner'; statusEl.append(s); }
+    statusEl.append(text);
+  }
+
+  async function getJSON(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+
+  // Two requests in parallel: country details + latest population
+  async function loadCountries() {
+    const [meta, pop] = await Promise.all([
+      getJSON('https://api.worldbank.org/v2/country?format=json&per_page=400'),
+      getJSON('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=400&mrnev=1'),
+    ]);
+    const popByCode = {};
+    pop[1].forEach((p) => { popByCode[p.countryiso3code] = { value: p.value, year: p.date }; });
+    return meta[1]
+      .filter((c) => c.region.value !== 'Aggregates')         // skip groups like "World"
+      .map((c) => ({
+        name: c.name,
+        iso2: c.iso2Code.toLowerCase(),
+        capital: c.capitalCity || '—',
+        region: c.region.value.trim(),
+        population: popByCode[c.id] ? popByCode[c.id].value : null,
+        year: popByCode[c.id] ? popByCode[c.id].year : '',
+      }));
+  }
+
+  function cell(text, cls) {
+    const td = document.createElement('td');
+    td.textContent = text;
+    if (cls) td.className = cls;
+    return td;
+  }
+
+  function render(list) {
+    out.textContent = '';
+    const wrap = document.createElement('div');
+    wrap.className = 'wrap';
+    const table = document.createElement('table');
+    const head = document.createElement('thead');
+    const hr = document.createElement('tr');
+    ['Flag', 'Country', 'Capital', 'Region', 'Population'].forEach((t) => {
+      const th = document.createElement('th');
+      th.textContent = t;
+      if (t === 'Population') th.className = 'num';
+      hr.append(th);
+    });
+    head.append(hr);
+    const body = document.createElement('tbody');
+    list.forEach((c) => {
+      const tr = document.createElement('tr');
+      const flagCell = document.createElement('td');
+      const img = document.createElement('img');
+      img.src = 'https://flagcdn.com/w80/' + c.iso2 + '.png';
+      img.alt = 'Flag of ' + c.name;
+      img.width = 40; img.height = 27; img.loading = 'lazy';
+      flagCell.append(img);
+      tr.append(flagCell, cell(c.name), cell(c.capital), cell(c.region),
+        cell(c.population ? c.population.toLocaleString() + ' (' + c.year + ')' : 'No data', 'num'));
+      body.append(tr);
+    });
+    table.append(head, body);
+    wrap.append(table);
+    out.append(wrap);
+  }
+
+  async function search(query) {
+    btn.disabled = true;
+    out.textContent = '';
+    setStatus('Loading…', false, true);
+    try {
+      if (!countries) countries = await loadCountries();
+      const q = query.toLowerCase();
+      const matches = countries
+        .filter((c) => c.name.toLowerCase().includes(q) || c.capital.toLowerCase().includes(q))
+        .sort((a, b) => (b.population || 0) - (a.population || 0));
+      if (matches.length === 0) { setStatus('No country matches "' + query + '". Check the spelling and try again.'); return; }
+      render(matches);
+      setStatus(matches.length + (matches.length === 1 ? ' country found.' : ' countries found.'));
+    } catch (err) {
+      setStatus("We couldn't load the country data. Check your connection and try again.", true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  document.getElementById('searchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (q) search(q);
+  });
+
+  search('korea');
+</script>
+</body>
+</html>
