@@ -1,60 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Week 9 - Munkhbold Bilguun</title>
-    <link rel="stylesheet" href="../style.css" />
-  </head>
-  <body>
-    <div class="page-content">
-      <nav>
-        <a href="../index.html">🏠 Home</a>
-        <a href="../week8/index.html">Previous</a>
-        <a href="../week11/index.html">Next</a>
-      </nav>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility Audit Report · Week 9 Monday</title>
+<link rel="stylesheet" href="../assets/hw.css">
+<style>
+figure{margin:0 0 14px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{margin-top:6px;color:var(--mut);font-size:.92rem}
+pre{margin:8px 0 0;padding:12px 14px;overflow-x:auto;background:#0b1f1c;color:#d7f5ef;border-radius:8px;font:13px/1.6 ui-monospace,monospace}
+.fix h3{margin:0 0 6px}
+.fix p{margin:6px 0}
+.score{font-size:1.4rem;font-weight:800}
+.bad{color:#d97706}.good{color:var(--ok)}
+</style>
+<script src="../assets/xmas-scene.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<main id="content">
+  <h1>Accessibility audit report</h1>
+  <p class="sub">Week 9 Monday homework · Ankhaa</p>
 
-      <div class="card-box">
-        <h1>Week 9 — Git, GitHub &amp; GitHub Pages</h1>
-        <p><strong>Name:</strong> Munkhbold Bilguun</p>
-        <p><strong>Student ID:</strong> 202537630</p>
-        <p><strong>Course:</strong> Web Programming (K0126002), Gachon University</p>
-        <p><strong>Date:</strong> November 9, 2026</p>
-      </div>
+  <section class="card">
+    <h2 style="margin-top:0">1. Introduction</h2>
+    <p>I audited my own portfolio page from Week 3,
+      <a href="../week3-2/task-7.html">CSS Advanced Portfolio</a>
+      (<code>cidkagehon-hue.github.io/homework-site/week3-2/task-7.html</code>), with Google Lighthouse through PageSpeed Insights (mobile).
+      All screenshots below are real captures of that page, taken before and after my changes on 30 November 2026.</p>
+  </section>
 
-      <div class="card-box">
-        <h2>Monday — Git basics</h2>
-        <p>Git saves the history of my project on my computer. GitHub keeps a copy online so I can share it.</p>
+  <section class="card">
+    <h2 style="margin-top:0">2. Before the improvements</h2>
+    <p>Accessibility score: <span class="score bad">96 / 100</span></p>
+    <figure>
+      <img src="a11y-before-scores.webp" alt="PageSpeed Insights report from Nov 30 2026, 3:49 PM for week3-2/task-7.html: Performance 100, Accessibility 96, Best Practices 100, SEO 90" width="941" height="409" loading="lazy">
+      <figcaption>Lighthouse report for my page before the changes (3:49 PM).</figcaption>
+    </figure>
+    <figure>
+      <img src="a11y-before-audit.webp" alt="Accessibility section scoring 96 with one failing audit: Document does not have a main landmark" width="941" height="412" loading="lazy">
+      <figcaption>The failing audit: "Document does not have a main landmark."</figcaption>
+    </figure>
+    <p>While testing with the keyboard I also found problems Lighthouse does not check: there was no way to skip the navigation, the nav links went nowhere (<code>href="#"</code>), the brand still said "Kim Jisoo" instead of my name, and the grey subtitle was hard to read in dark mode.</p>
+  </section>
 
-        <table>
-          <tr>
-            <th>Command</th>
-            <th>What it does</th>
-          </tr>
-          <tr><td>git init</td><td>Starts a new repository (makes the .git folder)</td></tr>
-          <tr><td>git status</td><td>Shows untracked, changed and staged files</td></tr>
-          <tr><td>git add .</td><td>Puts changes in the staging area</td></tr>
-          <tr><td>git commit -m "..."</td><td>Saves a snapshot with a message</td></tr>
-          <tr><td>git log --oneline</td><td>Shows the commit history</td></tr>
-          <tr><td>git checkout -b name</td><td>Makes a new branch and switches to it</td></tr>
-          <tr><td>git merge name</td><td>Joins a branch into the current one</td></tr>
-          <tr><td>git push / git pull</td><td>Uploads to / downloads from GitHub</td></tr>
-        </table>
+  <h2>3. Accessibility fixes</h2>
 
-        <p class="small">Working directory → git add → staging area → git commit → local repo → git push → GitHub</p>
-      </div>
+  <section class="card fix">
+    <h3>Fix 1: Main landmark (the failing audit)</h3>
+    <p>I wrapped the page content in <code>&lt;main&gt;</code> and put the navigation inside <code>&lt;header&gt;</code>, so screen reader users can jump straight to the content.</p>
+    <pre><code>&lt;!-- before --&gt;
+&lt;nav&gt;...&lt;/nav&gt;
+&lt;section class="hero"&gt;...&lt;/section&gt;
+&lt;section class="skills-section"&gt;...&lt;/section&gt;
 
-      <div class="card-box">
-        <h2>Friday — GitHub Pages</h2>
-        <p>This portfolio is deployed with GitHub Pages (Settings → Pages → Deploy from a branch → main → / (root)).</p>
-        <ul>
-          <li>index.html has to be in the root of the repo</li>
-          <li>All links use relative paths like <code>../style.css</code>, not <code>/style.css</code></li>
-          <li>File names are lowercase because the server is case-sensitive</li>
-          <li>There is a custom <a href="../404.html">404 page</a> for links that don't exist</li>
-        </ul>
-        <a class="link-button" href="../this-page-does-not-exist.html">Test the 404 page</a>
-      </div>
-    </div>
-  </body>
+&lt;!-- after --&gt;
+&lt;header&gt;&lt;nav aria-label="Main"&gt;...&lt;/nav&gt;&lt;/header&gt;
+&lt;main id="main"&gt;
+  &lt;section class="hero" id="top"&gt;...&lt;/section&gt;
+  &lt;section class="skills-section" id="skills"&gt;...&lt;/section&gt;
+&lt;/main&gt;</code></pre>
+  </section>
+
+  <section class="card fix">
+    <h3>Fix 2: Skip link</h3>
+    <p>A "Skip to main content" link is now the first element. It stays hidden until it gets keyboard focus (WCAG 2.4.1 Bypass Blocks).</p>
+    <pre><code>&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+
+.skip-link       { position: absolute; left: -9999px; }
+.skip-link:focus { left: 8px; }</code></pre>
+  </section>
+
+  <section class="card fix">
+    <h3>Fix 3: Working navigation and a visible focus ring</h3>
+    <p>The links pointed to <code>#</code>, so they did nothing. They now jump to real sections, the nav is a list, the brand shows my name, and focused links get a clear outline (WCAG 2.4.7).</p>
+    <pre><code>&lt;!-- before --&gt;
+&lt;span&gt;Kim Jisoo&lt;/span&gt;
+&lt;div&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;a href="#"&gt;Skills&lt;/a&gt;&lt;/div&gt;
+
+&lt;!-- after --&gt;
+&lt;a class="brand" href="#top"&gt;Ankhaa&lt;/a&gt;
+&lt;ul&gt;&lt;li&gt;&lt;a href="#top"&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#skills"&gt;Skills&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }</code></pre>
+  </section>
+
+  <section class="card fix">
+    <h3>Fix 4: Contrast and reduced motion</h3>
+    <p>The subtitle used a fixed grey (<code>#64748b</code>) that was too faint on the dark-mode background. It now uses a color token that changes with the theme. The nav link grey went from <code>#94a3b8</code> to the lighter <code>#cbd5e1</code> on the dark bar. Visitors who turn on "reduce motion" no longer get the slide-in animation.</p>
+    <pre><code>:root { --muted: #475569; }
+@media (prefers-color-scheme: dark) { :root { --muted: #9cc2a8; } }
+.hero p { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1, .hero p { animation: none; }
+}</code></pre>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">4. After the improvements</h2>
+    <p>Accessibility score: <span class="score good">100 / 100</span> (SEO also went from 90 to 100 after I added a meta description.)</p>
+    <figure>
+      <img src="a11y-after-scores.webp" alt="PageSpeed Insights report from Nov 30 2026, 3:54 PM for week3-2/task-7.html: Performance 100, Accessibility 100, Best Practices 100, SEO 100" width="941" height="409" loading="lazy">
+      <figcaption>Lighthouse report for the same page after the changes (3:54 PM).</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">5. Conclusion</h2>
+    <p>Fixing the missing main landmark took the score from 96 to 100. The other three fixes don't change the score, but they make the page usable with a keyboard and readable in dark mode, which Lighthouse cannot test on its own.</p>
+  </section>
+</main>
+</body>
 </html>
