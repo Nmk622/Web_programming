@@ -1,74 +1,58 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G. Bolortsetseg's Portfolio</title>
     <style>
         body {
-            background-color: #eff7ff;
-            font-family: Arial;
-            color: #45678a;
+            background-color: #c8b9e0;
+            font-family: Arial, sans-serif;
+            color: #3b2a5a;
             text-align: center;
+            margin: 0;
+            padding: 24px 16px 48px;
         }
 
         h1 {
             font-size: 45px;
+            margin-bottom: 8px;
         }
 
-        .box {
+        .intro h2 {
+            margin: 4px 0;
+        }
+
+        .intro p {
+            margin: 8px 0 28px;
+        }
+
+        /* Week accordion */
+        .week {
             background: white;
-            margin: 30px auto;
-            padding: 25px;
-            border-radius: 20px;
             max-width: 800px;
-        }
-
-        a {
-            display: inline-block;
-            background: #e5f1ff;
-            padding: 20px;
-            margin: 10px;
-            border-radius: 12px;
-            text-decoration: none;
+            margin: 20px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: left;
             color: #45678a;
         }
-    </style>
-</head>
 
-<body>
+        .week summary {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #5a4580;
+            cursor: pointer;
+            list-style: none;
+        }
 
-    <h1>My Portfolio</h1>
-    <h2>Web Programming Portfolio</h2>
-    <p>Welcome to my website!</p>
+        .week summary::-webkit-details-marker {
+            display: none;
+        }
 
-    <div class="box">
-        <h2>Week 2</h2>
-        <a href="week2task1.html">Task 1</a>
-        <a href="week2task2.html">Task 2</a>
-        <a href="week2task3.html">Task 3</a>
-        <a href="week2task4.html">Task 4</a>
-    </div>
-
-    <div class="box">
-        <h2>Week 3</h2>
-        <a href="week3task1.html">Task 1</a>
-        <a href="week3task2.html">Task 2</a>
-        <a href="week3task3.html">Task 3</a>
-        <a href="week3task4.html">Task 4</a>
-    </div>
-
-    <div class="box">
-        <h2>Week 4</h2>
-        <a href="week4task1.html">Task 1</a>
-        <a href="week4task2.html">Task 2</a>
-    </div>
-
-      <div class="box">
-        <h2>Week 5</h2>
-        <a href="week5task1.html">Task 1</a>
-        <a href="week5task2.html">Task 2</a>
-        <a href="week5task3.html">Task 3</a>
-    </div>
-
-</body>
-</html>
+        .week .arrow {
