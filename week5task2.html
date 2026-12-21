@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiplication Table Generator</title>
+</head>
+<body>
+  <h2>Multiplication Table Generator</h2>
+
+  <label for="number">Enter a number:</label>
+  <input type="number" id="number" value="4">
+  <button id="generate-btn">Generate Table</button>
+
+  <div id="table"></div>
+
+  <script>
+    const numberInput = document.getElementById('number');
+    const generateBtn = document.getElementById('generate-btn');
+    const tableEl = document.getElementById('table');
+
+    function generateTable() {
+      const n = Number(numberInput.value);
+      let output = '';
+
+      for (let i = 1; i <= 10; i++) {
+        output += n + ' × ' + i + ' = ' + (n * i) + '<br>';
+      }
+
+      tableEl.innerHTML = output;
+    }
+
+    generateBtn.addEventListener('click', generateTable);
+  </script>
+</body>
+</html>
