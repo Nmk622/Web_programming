@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Gallery · Week 11 Friday (React)</title>
+<link rel="stylesheet" href="../assets/hw.css">
+<style>
+main{max-width:980px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.filters button{padding:7px 16px;color:var(--ac);background:transparent;border:2px solid var(--ac);border-radius:20px}
+.filters button[aria-pressed="true"]{color:var(--on);background:var(--ac)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.project{display:flex;flex-direction:column;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.project h2{margin:0 0 6px;font-size:1.1rem}
+.project p{margin:0 0 12px;color:var(--mut);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.links{display:flex;gap:14px;font-weight:600}
+</style>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin defer></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin defer></script>
+<script src="task-1.js" defer></script>
+<meta name="description" content="Ankhaa's React portfolio gallery: ProjectCard, ProjectList and FilterBar components built with props and state.">
+<script src="../assets/xmas-scene.js" defer></script>
+</head>
+<body>
+<main id="root"><h1>Portfolio gallery</h1><p class="sub">Loading projects…</p></main>
+<p style="text-align:center"><a href="task-1.jsx">View the JSX source</a></p>
+
+</body>
+</html>
