@@ -32,7 +32,7 @@ app.get('/', (req, res) => {
   res.json({ message: 'Week 15 Monday exercises by Ankhaa (202637470)', routes: ['GET /api/users?name=', 'GET /api/users/:id', 'POST /api/users', 'GET /api/hang (forgets next())', 'POST /api/order/wrong', 'POST /api/order/right'] });
 });
 
-const users = [{ id: 1, name: 'Ankhaa', email: 'ankhaa@example.com' }];
+const users = [{ id: 1, name: 'Nomiko', email: 'nomiko@example.com' }];
 
 // Exercise 3: req.query (?name=...), req.params (:id), req.body (JSON)
 app.get('/api/users', (req, res) => {
