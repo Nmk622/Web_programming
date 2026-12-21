@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -86,6 +85,43 @@
         .task:hover {
             background: #f3ecff;
         }
+
+        /* Team project preview */
+        .project {
+            background: white;
+            max-width: 800px;
+            margin: 40px auto 0;
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+        }
+
+        .project-header h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #5a4580;
+        }
+
+        .project-header a {
+            font-weight: bold;
+            text-decoration: none;
+            color: #45678a;
+        }
+
+        .project iframe {
+            display: block;
+            width: 100%;
+            height: 450px;
+            border: 0;
+            border-top: 1px solid #eee6fa;
+        }
     </style>
 </head>
 
@@ -139,7 +175,7 @@
         <a class="task" href="week5task3.html" target="_blank" rel="noopener">Task 3 <span>↗</span></a>
     </details>
     
- <details class="week">
+    <details class="week">
         <summary>
             Week 6
             <span class="arrow">▲</span>
@@ -148,6 +184,14 @@
         <a class="task" href="week6task2.html" target="_blank" rel="noopener">Task 2 <span>↗</span></a>
         <a class="task" href="week6task3.html" target="_blank" rel="noopener">Task 3 <span>↗</span></a>
     </details>
-    
+
+    <section class="project">
+        <div class="project-header">
+            <h2>Our team project</h2>
+            <a href="https://zeozila.github.io/web-programming-team-project/index.html" target="_blank" rel="noopener">Open in new tab ↗</a>
+        </div>
+        <iframe src="https://zeozila.github.io/web-programming-team-project/index.html" title="Our team project preview" loading="lazy"></iframe>
+    </section>
+
 </body>
 </html>
