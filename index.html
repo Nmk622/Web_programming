@@ -56,3 +56,88 @@
         }
 
         .week .arrow {
+            margin-left: auto;
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+
+        .week[open] .arrow {
+            transform: rotate(180deg);
+        }
+
+        .week summary:focus-visible,
+        .task:focus-visible {
+            outline: 3px solid #8a74b5;
+            outline-offset: -3px;
+        }
+
+        /* Task rows inside a week */
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-top: 1px solid #eee6fa;
+            text-decoration: none;
+            font-weight: bold;
+            color: #45678a;
+        }
+
+        .task:hover {
+            background: #f3ecff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>G. Bolortsetseg's Portfolio</h1>
+
+    <div class="intro">
+        <h2>Web Programming Portfolio</h2>
+        <p>Welcome to my website!</p>
+    </div>
+
+    <details class="week">
+        <summary>
+            Week 2
+            <span class="arrow">▲</span>
+        </summary>
+        <a class="task" href="week2task1.html" target="_blank" rel="noopener">Task 1 <span>↗</span></a>
+        <a class="task" href="week2task2.html" target="_blank" rel="noopener">Task 2 <span>↗</span></a>
+        <a class="task" href="week2task3.html" target="_blank" rel="noopener">Task 3 <span>↗</span></a>
+        <a class="task" href="week2task4.html" target="_blank" rel="noopener">Task 4 <span>↗</span></a>
+    </details>
+
+    <details class="week">
+        <summary>
+            Week 3
+            <span class="arrow">▲</span>
+        </summary>
+        <a class="task" href="week3task1.html" target="_blank" rel="noopener">Task 1 <span>↗</span></a>
+        <a class="task" href="week3task2.html" target="_blank" rel="noopener">Task 2 <span>↗</span></a>
+        <a class="task" href="week3task3.html" target="_blank" rel="noopener">Task 3 <span>↗</span></a>
+        <a class="task" href="week3task4.html" target="_blank" rel="noopener">Task 4 <span>↗</span></a>
+    </details>
+
+    <details class="week">
+        <summary>
+            Week 4
+            <span class="arrow">▲</span>
+        </summary>
+        <a class="task" href="week4task1.html" target="_blank" rel="noopener">Task 1 <span>↗</span></a>
+        <a class="task" href="week4task2.html" target="_blank" rel="noopener">Task 2 <span>↗</span></a>
+    </details>
+
+    <details class="week">
+        <summary>
+            Week 5
+            <span class="arrow">▲</span>
+        </summary>
+        <a class="task" href="week5task1.html" target="_blank" rel="noopener">Task 1 <span>↗</span></a>
+        <a class="task" href="week5task2.html" target="_blank" rel="noopener">Task 2 <span>↗</span></a>
+        <a class="task" href="week5task3.html" target="_blank" rel="noopener">Task 3 <span>↗</span></a>
+    </details>
+
+</body>
+</html>
