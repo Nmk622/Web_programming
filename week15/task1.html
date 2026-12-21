@@ -18,13 +18,13 @@ h2{margin-top:0}
 <body>
 <main>
 <h1>Express.js &amp; REST APIs</h1>
-<p class="sub">Week 15 Monday · study guide exercises 1–4 · made by Ankhaa (202637470)</p>
+<p class="sub">Week 15 Monday · study guide exercises 1–4 · made by Nomiko (202637491)</p>
 <p>The server runs on Render (a free Node.js host), deployed from this repository, so you can try every exercise live below. My earlier curl tests from my own computer are further down. Source: <a href="code/server.js">server.js</a>, <a href="code/package.json">package.json</a>, <a href="code/order-demo.js">order-demo.js</a>.</p>
 
 <section class="card">
 <h2>Try my running server</h2>
 <p>All four exercises run on one Express server online. Press Send to see each one happen for real.</p>
-<div class="live" data-server="exercises" data-requests='[{&quot;label&quot;: &quot;Exercise 1: this middleware forgets next(), so the request just hangs&quot;, &quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: &quot;/api/hang&quot;, &quot;timeout&quot;: 15, &quot;expectNoResponse&quot;: true}, {&quot;label&quot;: &quot;Exercise 2: missing email → 400&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;path&quot;: &quot;/api/users&quot;, &quot;body&quot;: {&quot;name&quot;: &quot;Anar&quot;}}, {&quot;label&quot;: &quot;Exercise 2: name and email → 201&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;path&quot;: &quot;/api/users&quot;, &quot;body&quot;: {&quot;name&quot;: &quot;Anar&quot;, &quot;email&quot;: &quot;anar@example.com&quot;}}, {&quot;label&quot;: &quot;Exercise 3: req.params&quot;, &quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: &quot;/api/users/1&quot;}, {&quot;label&quot;: &quot;Exercise 3: req.query&quot;, &quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: &quot;/api/users?name=ank&quot;}, {&quot;label&quot;: &quot;Exercise 4: route registered BEFORE express.json()&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;path&quot;: &quot;/api/order/wrong&quot;, &quot;body&quot;: {&quot;name&quot;: &quot;Ankhaa&quot;}}, {&quot;label&quot;: &quot;Exercise 4: route registered AFTER express.json()&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;path&quot;: &quot;/api/order/right&quot;, &quot;body&quot;: {&quot;name&quot;: &quot;Ankhaa&quot;}}]'></div>
+<div class="live" data-server="exercises" data-requests='[{&quot;label&quot;: &quot;Exercise 1: this middleware forgets next(), so the request just hangs&quot;, &quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: &quot;/api/hang&quot;, &quot;timeout&quot;: 15, &quot;expectNoResponse&quot;: true}, {&quot;label&quot;: &quot;Exercise 2: missing email → 400&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;path&quot;: &quot;/api/users&quot;, &quot;body&quot;: {&quot;name&quot;: &quot;Anar&quot;}}, {&quot;label&quot;: &quot;Exercise 2: name and email → 201&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;path&quot;: &quot;/api/users&quot;, &quot;body&quot;: {&quot;name&quot;: &quot;Anar&quot;, &quot;email&quot;: &quot;anar@example.com&quot;}}, {&quot;label&quot;: &quot;Exercise 3: req.params&quot;, &quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: &quot;/api/users/1&quot;}, {&quot;label&quot;: &quot;Exercise 3: req.query&quot;, &quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: &quot;/api/users?name=nom&quot;}, {&quot;label&quot;: &quot;Exercise 4: route registered BEFORE express.json()&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;path&quot;: &quot;/api/order/wrong&quot;, &quot;body&quot;: {&quot;name&quot;: &quot;Nomiko&quot;}}, {&quot;label&quot;: &quot;Exercise 4: route registered AFTER express.json()&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;path&quot;: &quot;/api/order/right&quot;, &quot;body&quot;: {&quot;name&quot;: &quot;Nomiko&quot;}}]'></div>
 </section>
 <section class="card">
 <h2>Exercise 1 · Forgetting next() in a middleware</h2>
@@ -51,18 +51,18 @@ h2{margin-top:0}
 <h2>Exercise 3 · req.params vs req.query vs req.body</h2>
 <table><thead><tr><th>Property</th><th>Comes from</th><th>Example</th></tr></thead><tbody>
 <tr><td><code>req.params</code></td><td>path segments defined with <code>:name</code></td><td><code>/api/users/1</code> → <code>req.params.id = "1"</code></td></tr>
-<tr><td><code>req.query</code></td><td>the query string after <code>?</code></td><td><code>/api/users?name=ank</code> → <code>req.query.name = "ank"</code></td></tr>
+<tr><td><code>req.query</code></td><td>the query string after <code>?</code></td><td><code>/api/users?name=nom</code> → <code>req.query.name = "nom"</code></td></tr>
 <tr><td><code>req.body</code></td><td>the JSON body of POST/PUT/PATCH (needs <code>express.json()</code>)</td><td><code>{"name":"Anar","email":"…"}</code></td></tr>
 </tbody></table>
 <p class="q">Real test of all routes (Exercises 2 and 3):</p>
 <pre class="out"><code>$ curl http://localhost:3000/api/users
-[{&quot;id&quot;:1,&quot;name&quot;:&quot;Ankhaa&quot;,&quot;email&quot;:&quot;ankhaa@example.com&quot;}]  → HTTP 200
+[{&quot;id&quot;:1,&quot;name&quot;:&quot;Nomiko&quot;,&quot;email&quot;:&quot;nomiko@example.com&quot;}]  → HTTP 200
 
-$ curl http://localhost:3000/api/users?name=ank
-[{&quot;id&quot;:1,&quot;name&quot;:&quot;Ankhaa&quot;,&quot;email&quot;:&quot;ankhaa@example.com&quot;}]  → HTTP 200
+$ curl http://localhost:3000/api/users?name=nom
+[{&quot;id&quot;:1,&quot;name&quot;:&quot;Nomiko&quot;,&quot;email&quot;:&quot;nomiko@example.com&quot;}]  → HTTP 200
 
 $ curl http://localhost:3000/api/users/1
-{&quot;id&quot;:1,&quot;name&quot;:&quot;Ankhaa&quot;,&quot;email&quot;:&quot;ankhaa@example.com&quot;}  → HTTP 200
+{&quot;id&quot;:1,&quot;name&quot;:&quot;Nomiko&quot;,&quot;email&quot;:&quot;nomiko@example.com&quot;}  → HTTP 200
 
 $ curl http://localhost:3000/api/users/99
 {&quot;error&quot;:&quot;User not found&quot;}  → HTTP 404
@@ -89,10 +89,10 @@ app.use(express.json());
 app.post(&#x27;/right&#x27;, (req, res) =&gt; res.json({ body: req.body }));                 // route AFTER express.json()
 
 app.listen(3001, () =&gt; console.log(&#x27;order demo on http://localhost:3001&#x27;));</code></pre>
-<pre class="out"><code>$ curl -X POST -d &#x27;{&quot;name&quot;:&quot;Ankhaa&quot;}&#x27; /wrong
+<pre class="out"><code>$ curl -X POST -d &#x27;{&quot;name&quot;:&quot;Nomiko&quot;}&#x27; /wrong
 {&quot;body&quot;:&quot;undefined&quot;}
-$ curl -X POST -d &#x27;{&quot;name&quot;:&quot;Ankhaa&quot;}&#x27; /right
-{&quot;body&quot;:{&quot;name&quot;:&quot;Ankhaa&quot;}}</code></pre>
+$ curl -X POST -d &#x27;{&quot;name&quot;:&quot;Nomiko&quot;}&#x27; /right
+{&quot;body&quot;:{&quot;name&quot;:&quot;Nomiko&quot;}}</code></pre>
 </section>
 
 <section class="card">
@@ -127,10 +127,10 @@ app.use((req, res, next) =&gt; {
 });
 
 app.get(&#x27;/&#x27;, (req, res) =&gt; {
-  res.json({ message: &#x27;Week 15 Monday exercises by Ankhaa (202637470)&#x27;, routes: [&#x27;GET /api/users?name=&#x27;, &#x27;GET /api/users/:id&#x27;, &#x27;POST /api/users&#x27;, &#x27;GET /api/hang (forgets next())&#x27;, &#x27;POST /api/order/wrong&#x27;, &#x27;POST /api/order/right&#x27;] });
+  res.json({ message: &#x27;Week 15 Monday exercises by Nomiko (202637491)&#x27;, routes: [&#x27;GET /api/users?name=&#x27;, &#x27;GET /api/users/:id&#x27;, &#x27;POST /api/users&#x27;, &#x27;GET /api/hang (forgets next())&#x27;, &#x27;POST /api/order/wrong&#x27;, &#x27;POST /api/order/right&#x27;] });
 });
 
-const users = [{ id: 1, name: &#x27;Ankhaa&#x27;, email: &#x27;ankhaa@example.com&#x27; }];
+const users = [{ id: 1, name: &#x27;Nomiko&#x27;, email: &#x27;nomiko@example.com&#x27; }];
 
 // Exercise 3: req.query (?name=...), req.params (:id), req.body (JSON)
 app.get(&#x27;/api/users&#x27;, (req, res) =&gt; {
