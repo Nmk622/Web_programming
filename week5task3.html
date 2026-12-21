@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter</title>
+</head>
+<body>
+  <h2>Counter: <span id="count">5</span></h2>
+
+  <button id="add-btn">+ Add</button>
+  <button id="subtract-btn">- Subtract</button>
+  <button id="reset-btn">Reset</button>
+
+  <script>
+    const countEl = document.getElementById('count');
+    const addBtn = document.getElementById('add-btn');
+    const subtractBtn = document.getElementById('subtract-btn');
+    const resetBtn = document.getElementById('reset-btn');
+
+    let count = 5;
+
+    function updateDisplay() {
+      countEl.textContent = count;
+    }
+
+    addBtn.addEventListener('click', () => {
+      count++;
+      updateDisplay();
+    });
+
+    subtractBtn.addEventListener('click', () => {
+      count--;
+      updateDisplay();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      count = 0;
+      updateDisplay();
+    });
+  </script>
+</body>
+</html>
