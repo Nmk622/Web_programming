@@ -1,15 +1,49 @@
-// Shared helper for my Week 6 API apps.
-// fetch() does NOT throw on 404/500, so I check res.ok myself (from the lecture).
-async function getJSON(url) {
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error('Server answered with HTTP ' + res.status);
-  }
-  return res.json();
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 6 Task 1</title>
+  <style>
+    .error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>Week 6 Task 1</h1>
+  <p id="status"></p>
+  <div id="output"></div>
 
-// Show "Loading…" / errors in one status element
-function setStatus(el, text, isError) {
-  el.textContent = text;
-  el.classList.toggle('error', Boolean(isError));
-}
+  <script>
+    // --- Shared helper ---
+    async function getJSON(url) {
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error('Server answered with HTTP ' + res.status);
+      }
+      return res.json();
+    }
+
+    function setStatus(el, text, isError) {
+      el.textContent = text;
+      el.classList.toggle('error', Boolean(isError));
+    }
+
+    // --- Your task code ---
+    const statusEl = document.getElementById('status');
+    const outputEl = document.getElementById('output');
+
+    async function loadData() {
+      setStatus(statusEl, 'Loading…', false);
+      try {
+        const data = await getJSON('https://YOUR-API-URL-HERE');
+        setStatus(statusEl, '', false);
+        outputEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        setStatus(statusEl, 'Could not load data: ' + err.message, true);
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
